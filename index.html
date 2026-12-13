@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Amer Karim — Significant Figures Trainer</title>
+<title>عامر كريم — تدريب الأرقام المعنوية | Amer Karim</title>
 <style>
 :root{--bg:#0f1117;--card:#171a23;--line:#2a2f3d;--txt:#e8eaf0;--dim:#9aa3b5;--acc:#4da3ff;--good:#4ade80;--bad:#ff8a8a}
 *{box-sizing:border-box}
@@ -32,41 +32,41 @@ footer{max-width:920px;margin:0 auto;padding:0 20px 30px;color:var(--dim);font-s
 </head>
 <body>
 <header>
-  <h1>Significant Figures Trainer</h1>
-  <p>Count the significant figures in a measurement, round a number to the number the question asks for, and drill it until it is automatic. Built by Amer Karim for Thanawiya physics and chemistry.</p>
+  <h1>تدريب الأرقام المعنوية</h1>
+  <p>عدّ الأرقام المعنوية في قياس، وقرّب عددًا إلى العدد الذي يطلبه السؤال، وتدرّب عليه حتى يصبح تلقائيًا. إعداد المهندس عامر كريم لفيزياء وكيمياء الثانوية العامة.</p>
 </header>
 <main>
   <section class="card">
-    <h2>1. How many significant figures?</h2>
-    <p class="hint">Leading zeros never count. Zeros between digits always count. Trailing zeros count only when there is a decimal point.</p>
+    <h2>١. كم عدد الأرقام المعنوية؟</h2>
+    <p class="hint">الأصفار البادئة لا تُحسب. والأصفار بين الأرقام تُحسب دائمًا. والأصفار الأخيرة تُحسب فقط عند وجود فاصلة عشرية.</p>
     <div class="row">
-      <label>Measurement<input id="cval" type="text" value="0.00450"></label>
-      <button id="btnCount">Count them</button>
+      <label>القياس<input id="cval" type="text" value="0.00450"></label>
+      <button id="btnCount">اعددها</button>
     </div>
     <div class="out" id="outCount"></div>
   </section>
   <section class="card">
-    <h2>2. Round to a number of significant figures</h2>
-    <p class="hint">The answer is shown plainly and in scientific notation, which is how an ambiguous one is made unambiguous.</p>
+    <h2>٢. قرّب إلى عدد من الأرقام المعنوية</h2>
+    <p class="hint">يظهر الجواب مباشرة وبالصيغة العلمية، وهكذا يُزال الالتباس من القيمة الملتبسة.</p>
     <div class="row">
-      <label>Value<input id="rval" type="number" step="any" value="0.004567"></label>
-      <label>Significant figures<input id="rsf" type="number" min="1" max="10" value="2"></label>
-      <button id="btnRound">Round it</button>
+      <label>القيمة<input id="rval" type="number" step="any" value="0.004567"></label>
+      <label>الأرقام المعنوية<input id="rsf" type="number" min="1" max="10" value="2"></label>
+      <button id="btnRound">قرّبها</button>
     </div>
     <div class="out" id="outRound"></div>
   </section>
   <section class="card">
-    <h2>3. Drill</h2>
-    <p class="hint">Round the number to the number of significant figures asked for. Either plain or scientific notation is accepted.</p>
+    <h2>٣. تدريب</h2>
+    <p class="hint">قرّب العدد إلى عدد الأرقام المعنوية المطلوب. والمقبول هو الصيغة العادية أو العلمية.</p>
     <div class="row">
-      <button id="btnNew">New question</button>
-      <label>Your answer<input id="ans" type="text" placeholder="e.g. 0.0046"></label>
-      <button id="btnCheck">Check</button>
+      <button id="btnNew">سؤال جديد</button>
+      <label>جوابك<input id="ans" type="text" placeholder="مثل 0.0046"></label>
+      <button id="btnCheck">تحقّق</button>
     </div>
     <div class="out" id="outDrill"></div>
   </section>
 </main>
-<footer>Amer Karim · significant figures · the rules the exam marks, and a drill that keeps score.</footer>
+<footer>المهندس عامر كريم · <span class="ltr">Amer Karim</span> · الأرقام المعنوية · القواعد التي يُصحح بها الامتحان، وتدريب يحفظ النتيجة.</footer>
 <script src="lib.js"></script>
 <script>
 function $(id){ return document.getElementById(id); }
@@ -75,22 +75,22 @@ function table(el, rows){ var h = '<table>'; for (var i = 0; i < rows.length; i+
 $('btnCount').onclick = function(){
   var r = SigFigLib.countSigFigs($('cval').value);
   if (!r.ok) { fail($('outCount'), r.reason); return; }
-  var rows = [['Significant figures', '<span class="big">' + r.count + '</span>']];
-  if (r.ambiguous) rows.push(['Careful', r.note]);
-  rows.push(['Rule', 'leading zeros never count, zeros between digits always do, trailing zeros only after a decimal point']);
+  var rows = [['عدد الأرقام المعنوية', '<span class="big">' + r.count + '</span>']];
+  if (r.ambiguous) rows.push(['تنبيه', r.note]);
+  rows.push(['القاعدة', 'الأصفار البادئة لا تُحسب، والأصفار بين الأرقام تُحسب دائمًا، والأصفار الأخيرة بعد الفاصلة العشرية فقط']);
   table($('outCount'), rows);
 };
 $('btnRound').onclick = function(){
   var r = SigFigLib.roundSigFigs(Number($('rval').value), Number($('rsf').value));
   if (!r.ok) { fail($('outRound'), r.reason); return; }
-  table($('outRound'), [['Rounded', '<span class="big">' + r.text + '</span>'], ['In scientific notation', r.scientific], ['Significant figures asked for', r.sf]]);
+  table($('outRound'), [['التقريب', '<span class="big">' + r.text + '</span>'], ['بالصيغة العلمية', r.scientific], ['الأرقام المعنوية المطلوبة', r.sf]]);
 };
 var current = null, score = { right: 0, wrong: 0 };
 function newQuestion(){
   current = SigFigLib.makeQuestion(Math.floor(Math.random() * 1e9));
   $('ans').value = '';
-  $('outDrill').innerHTML = '<table><tr><td>Round to ' + current.sf + ' significant figures</td><td><span class="big">' + current.text + '</span></td></tr>' +
-    '<tr><td>Score</td><td>' + score.right + ' right, ' + score.wrong + ' wrong</td></tr></table>';
+  $('outDrill').innerHTML = '<table><tr><td>قرّب إلى ' + current.sf + ' أرقام معنوية</td><td><span class="big">' + current.text + '</span></td></tr>' +
+    '<tr><td>النتيجة</td><td>' + score.right + ' صحيحة، ' + score.wrong + ' خاطئة</td></tr></table>';
 }
 $('btnNew').onclick = newQuestion;
 $('btnCheck').onclick = function(){
@@ -98,9 +98,9 @@ $('btnCheck').onclick = function(){
   var r = SigFigLib.checkAnswer(current, $('ans').value);
   if (!r.ok) { fail($('outDrill'), r.reason); return; }
   if (r.correct) score.right += 1; else score.wrong += 1;
-  $('outDrill').innerHTML = '<table><tr><td>Round to ' + current.sf + ' significant figures</td><td><span class="big">' + current.text + '</span></td></tr>' +
-    '<tr><td>Your answer</td><td>' + (r.correct ? '<span class="good">right' + (r.note ? ' (' + r.note + ')' : '') + '</span>' : '<span class="bad">not right, the answer is ' + r.expected + '</span>') + '</td></tr>' +
-    '<tr><td>Score</td><td>' + score.right + ' right, ' + score.wrong + ' wrong</td></tr></table>';
+  $('outDrill').innerHTML = '<table><tr><td>قرّب إلى ' + current.sf + ' أرقام معنوية</td><td><span class="big">' + current.text + '</span></td></tr>' +
+    '<tr><td>جوابك</td><td>' + (r.correct ? '<span class="good">صحيح' + (r.note ? ' (' + r.note + ')' : '') + '</span>' : '<span class="bad">غير صحيح، والجواب ' + r.expected + '</span>') + '</td></tr>' +
+    '<tr><td>النتيجة</td><td>' + score.right + ' صحيحة، ' + score.wrong + ' خاطئة</td></tr></table>';
 };
 $('btnCount').onclick(); $('btnRound').onclick(); newQuestion();
 </script>

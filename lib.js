@@ -11,27 +11,27 @@
   // count only when there is a decimal point, otherwise they are ambiguous.
   function countSigFigs(text) {
     var s = String(text).trim().replace(/,/g, '').replace(/−/g, '-');
-    if (!s) return { ok: false, reason: 'Type a number.' };
+    if (!s) return { ok: false, reason: 'اكتب رقمًا.' };
     var m = /^[+-]?(\d*)(?:\.(\d*))?$/.exec(s);
-    if (!m || (m[1] === '' && (m[2] === undefined || m[2] === ''))) return { ok: false, reason: 'That is not a number I can read: ' + s };
+    if (!m || (m[1] === '' && (m[2] === undefined || m[2] === ''))) return { ok: false, reason: 'هذا ليس رقمًا يمكنني قراءته: ' + s };
     var whole = m[1] || '', frac = m[2];
     var hasPoint = frac !== undefined;
     var digits = whole + (frac || '');
     var stripped = digits.replace(/^0+/, '');
-    if (stripped === '') return { ok: true, count: 1, ambiguous: false, note: 'zero has one significant figure' };
+    if (stripped === '') return { ok: true, count: 1, ambiguous: false, note: 'الصفر له رقم معنوي واحد' };
     var ambiguous = !hasPoint && /0$/.test(stripped);
     // with ambiguous trailing zeros, only the digits before them are certainly significant
     var count = ambiguous ? stripped.replace(/0+$/, '').length : stripped.length;
     return {
       ok: true, count: count, ambiguous: ambiguous,
-      note: ambiguous ? 'The trailing zeros are ambiguous: write 1.20 x 10^3 or 1.20 thousand to make it 3.' : ''
+      note: ambiguous ? 'الأصفار الأخيرة ملتبسة: اكتب 1.20 × 10^3 أو 1.20 ألفًا لتكون ثلاثة أرقام.' : ''
     };
   }
 
   // Round to a number of significant figures, and say it in scientific notation.
   function roundSigFigs(value, sf) {
-    if (!fin(value)) return { ok: false, reason: 'The value must be a number.' };
-    if (!(sf >= 1) || sf !== Math.round(sf)) return { ok: false, reason: 'The number of significant figures must be a whole number, 1 or more.' };
+    if (!fin(value)) return { ok: false, reason: 'القيمة يجب أن تكون رقمًا.' };
+    if (!(sf >= 1) || sf !== Math.round(sf)) return { ok: false, reason: 'عدد الأرقام المعنوية يجب أن يكون عددًا صحيحًا، 1 أو أكثر.' };
     if (value === 0) return { ok: true, value: 0, text: '0', scientific: '0' };
     var exp = Math.floor(Math.log10(Math.abs(value)));
     var scale = Math.pow(10, sf - 1 - exp);
@@ -75,12 +75,12 @@
 
   function checkAnswer(question, given) {
     var g = String(given).trim();
-    if (!g) return { ok: false, reason: 'Type an answer.' };
+    if (!g) return { ok: false, reason: 'اكتب جوابًا.' };
     var want = String(question.answer).replace(/\s+/g, '');
     if (g.replace(/\s+/g, '') === want) return { ok: true, correct: true };
     var got = readNumber(g), expected = readNumber(want);
     if (isFinite(got) && isFinite(expected) && Math.abs(got - expected) <= Math.abs(expected) * 1e-12) {
-      return { ok: true, correct: true, note: 'same value, written another way' };
+      return { ok: true, correct: true, note: 'القيمة نفسها مكتوبة بطريقة أخرى' };
     }
     return { ok: true, correct: false, expected: question.answer };
   }

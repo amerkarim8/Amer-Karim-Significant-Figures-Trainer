@@ -1,5 +1,8 @@
 # Amer Karim — Significant Figures Trainer
 
+The page is Arabic throughout: heading, labels, hints, the rule row, the drill prompt, the score and every
+refusal message. Numbers and scientific notation stay Latin, inside left-to-right spans.
+
 Counting and rounding significant figures is worth easy marks in every physics
 and chemistry paper, and it is where a correct calculation loses marks for a
 sloppy final line. This page teaches the rules, applies them, and then drills
